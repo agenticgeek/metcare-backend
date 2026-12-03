@@ -1,13 +1,14 @@
 const bcrypt = require('bcrypt');
 const { getSupabase } = require('../config/supabase');
 const messages = require('../constants/messages');
-const { t } = require('../utils/i18n');
+const { t, pickLocale } = require('../utils/i18n');
 const { sendPasswordResetEmail } = require('../utils/email');
 const { setStudentCookie, clearStudentCookie } = require('../utils/jwt');
 const { generateSecureToken, expiresAtFromNow } = require('../utils/token');
 const { provisionPendingStudentWithActivationEmail } = require('../utils/provisionStudent');
 const { success, failure } = require('../utils/response');
 const { getAllowedSpecialisations } = require('../utils/access');
+const { notifyGhl } = require('../utils/ghl');
 
 const SALT_ROUNDS = 10;
 
@@ -221,6 +222,7 @@ async function activate(req, res) {
     .single();
   if (fetchErr) throw fetchErr;
 
+  notifyGhl(supabase, 'accepted', fresh.id, pickLocale(req));
   const access_token = setStudentCookie(res, fresh.id);
   return success(res, { ...sanitizeUser(fresh), access_token }, '', 200);
 }

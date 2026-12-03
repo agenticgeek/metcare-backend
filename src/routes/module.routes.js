@@ -14,7 +14,7 @@ router.use(studentAuth);
  * /modules:
  *   get:
  *     tags: [Modules]
- *     summary: List published modules
+ *     summary: List published modules in the specialisations the student has acquired
  *     security:
  *       - studentCookie: []
  *       - bearerAuth: []
@@ -76,7 +76,7 @@ router.get('/', asyncHandler(listModules));
  *             schema:
  *               $ref: '#/components/schemas/ErrorEnvelope'
  *       404:
- *         description: Module not found or not published
+ *         description: Module not found, not published, or not acquired by this student
  *         content:
  *           application/json:
  *             schema:

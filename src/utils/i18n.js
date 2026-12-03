@@ -1,5 +1,5 @@
 /**
- * Auth API copy — EN/FR per student brief (Accept-Language: fr or en).
+ * Auth API copy — EN/FR/ES (Accept-Language: fr, en or es).
  * Non-auth routes keep using constants/messages.js (English).
  */
 
@@ -22,6 +22,22 @@ const STRINGS = {
     REGISTER_EMAIL_EXISTS: 'An account with this email already exists.',
     ACTIVATION_EMAIL_FAILED:
       'Could not send activation email. Check Resend configuration.',
+  },
+  es: {
+    LOGIN_GENERIC: 'Correo electrónico o contraseña incorrectos.',
+    ACCOUNT_PENDING: 'Tu cuenta todavía no está activada. Revisa tu correo electrónico.',
+    ACCOUNT_DISABLED: 'Tu cuenta ha sido desactivada. Ponte en contacto con tu administrador.',
+    FORGOT_PASSWORD_SUCCESS:
+      'Si existe una cuenta con este correo, recibirás en breve un enlace para restablecer tu contraseña.',
+    TOKEN_INVALID: 'Este enlace no es válido.',
+    TOKEN_ALREADY_USED: 'Este enlace ya se ha utilizado. Inicia sesión directamente.',
+    TOKEN_EXPIRED: 'Este enlace ha caducado: ponte en contacto con tu administrador.',
+    RESET_TOKEN_INVALID: 'Este enlace no es válido.',
+    PASSWORDS_MUST_MATCH: 'Las contraseñas deben coincidir.',
+    REGISTER_SUCCESS: 'Revisa tu correo electrónico para activar tu cuenta antes de iniciar sesión.',
+    REGISTER_EMAIL_EXISTS: 'Ya existe una cuenta con este correo electrónico.',
+    ACTIVATION_EMAIL_FAILED:
+      'No se ha podido enviar el correo de activación. Revisa la configuración de Resend.',
   },
   fr: {
     LOGIN_GENERIC: 'Email ou mot de passe incorrect.',
@@ -49,6 +65,7 @@ function pickLocale(req) {
   if (!req?.headers?.['accept-language']) return 'en';
   const first = String(req.headers['accept-language']).split(',')[0].trim().toLowerCase();
   if (first.startsWith('fr')) return 'fr';
+  if (first.startsWith('es')) return 'es';
   return 'en';
 }
 

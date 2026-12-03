@@ -7,6 +7,7 @@ const { setStudentCookie, clearStudentCookie } = require('../utils/jwt');
 const { generateSecureToken, expiresAtFromNow } = require('../utils/token');
 const { provisionPendingStudentWithActivationEmail } = require('../utils/provisionStudent');
 const { success, failure } = require('../utils/response');
+const { getAllowedSpecialisations } = require('../utils/access');
 
 const SALT_ROUNDS = 10;
 
@@ -173,6 +174,20 @@ async function activate(req, res) {
     return failure(res, t(req, 'TOKEN_EXPIRED'), 400);
   }
 
+  // A leftover link must not undo an admin's decision to disable the account.
+  const { data: account, error: accountErr } = await supabase
+    .from('users')
+    .select('status')
+    .eq('id', row.user_id)
+    .maybeSingle();
+  if (accountErr) throw accountErr;
+  if (isDisabledStatus(account?.status)) {
+    return failure(res, t(req, 'ACCOUNT_DISABLED'), 403);
+  }
+  if (!isPendingStatus(account?.status)) {
+    return failure(res, t(req, 'TOKEN_ALREADY_USED'), 400);
+  }
+
   const password_hash = await bcrypt.hash(password, SALT_ROUNDS);
 
   const { error: userErr } = await supabase
@@ -306,7 +321,8 @@ async function me(req, res) {
     .maybeSingle();
   if (error) throw error;
   if (!data) return failure(res, messages.UNAUTHORIZED, 401);
-  return success(res, sanitizeUser(data), '', 200);
+  const access = await getAllowedSpecialisations(supabase, req.user.id);
+  return success(res, { ...sanitizeUser(data), access }, '', 200);
 }
 
 function logout(req, res) {

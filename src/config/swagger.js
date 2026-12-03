@@ -64,6 +64,7 @@ const options = {
             description: { type: 'string', nullable: true },
             duration_seconds: { type: 'integer', nullable: true },
             thumbnail_url: { type: 'string', nullable: true },
+            module_type: { type: 'string', enum: ['full-body', 'full-face', 'scar-recovery', 'lymphatic-preop'] },
           },
         },
         VideoTokenResponse: {

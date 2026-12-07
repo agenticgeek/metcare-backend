@@ -9,10 +9,10 @@ const axios = require('axios');
 
 const TRAINING_LABELS = {
   week: 'WEEK',
-  'full-body': 'Full Body',
-  'full-face': 'Full Face',
+  'full-body': 'Body Recovery™',
+  'full-face': 'Face Recovery™',
   'scar-recovery': 'Scar Recovery',
-  'lymphatic-preop': 'Drainage lymphatique & préopératoire',
+  'lymphatic-preop': 'Drainage Lymphatique & Accompagnement pré-opératoire',
 };
 
 const TIMEOUT_MS = 8000;
